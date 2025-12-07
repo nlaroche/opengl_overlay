@@ -30,15 +30,15 @@ private:
     ParticleSystem particleSystem;
 
     juce::Rectangle<int> pluginScreenBounds;
-    juce::Rectangle<int> overlayBounds;
+    juce::Rectangle<int> monitorBounds;
 
     double lastFrameTime = 0.0;
 
-    static constexpr int overflowHeight = 800;
-
-    void updateWindowBounds();
+    void updateOverlayPosition();
     void setupTransparentWindow();
+    void renderDripPoints();
     void renderParticles();
+    juce::Rectangle<int> getMonitorBounds();
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(ParticleOverlay)
 };
